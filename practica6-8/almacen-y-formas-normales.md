@@ -8,14 +8,14 @@ Las tablas dimensionales del almacén siguen un **esquema en estrella** desnorma
 
 | Dimensión del almacén (`warehouse.*`) | Forma Normal | Dependencia transitiva conservada | Explicación |
 | :--- | :---: | :--- | :--- |
-| **Dimensión Geográfica / Territorial** | **2FN** | $\text{id\_dim\_geo} \to \text{cve\_mun} \to \text{cve\_ent} \to \text{nombre\_entidad}$ y $\text{cve\_mun} \to \text{grado\_rezago\_social}$ | Almacena en una misma fila el municipio, su entidad federativa y el índice de rezago social de CONEVAL sin separar `entidad` y `municipio`. |
-| **Dimensión Programática / Presupuestaria** | **2FN** | $\text{id\_dim\_prog} \to \text{cve\_programa} \to \text{cve\_ramo} \to \text{descripcion\_ramo}$ | El ramo presupuestario y su descripción dependen transitivamente de la clave del programa presupuestario. |
-| **Dimensión Temporal** | **2FN** | $\text{fecha} \to \text{mes} \to \text{trimestre} \to \text{anio\_fiscal}$ | El trimestre y el año fiscal están determinados transitivamente por el mes y la fecha exacta. |
-| **Dimensión Institucional / Ejecutor** | **2FN** | $\text{id\_ejecutor} \to \text{cve\_dependencia} \to \text{tipo\_orden\_gobierno}$ | La clasificación del orden de gobierno depende de la dependencia ejecutora y no directamente de la llave subrogada. |
+| **Dimensión Geográfica / Territorial** | **2FN** | `id_dim_geo` → `cve_mun` → `cve_ent` → `nombre_entidad` y `cve_mun` → `grado_rezago_social` | Almacena en una misma fila el municipio, su entidad federativa y el índice de rezago social de CONEVAL sin separar `entidad` y `municipio`. |
+| **Dimensión Programática / Presupuestaria** | **2FN** | `id_dim_prog` → `cve_programa` → `cve_ramo` → `descripcion_ramo` | El ramo presupuestario y su descripción dependen transitivamente de la clave del programa presupuestario. |
+| **Dimensión Temporal** | **2FN** | `fecha` → `mes` → `trimestre` → `anio_fiscal` | El trimestre y el año fiscal están determinados transitivamente por el mes y la fecha exacta. |
+| **Dimensión Institucional / Ejecutor** | **2FN** | `id_ejecutor` → `cve_dependencia` → `tipo_orden_gobierno` | La clasificación del orden de gobierno depende de la dependencia ejecutora y no directamente de la llave subrogada. |
 
 ## 2. ¿Qué gana el almacén al conservar estas dependencias transitivas?
 
-1. **Eliminación de reuniones (`JOIN`) costosas en consultas analíticas (OLAP):** Evita encadenar múltiples tablas estilo copo de nieve (`fact_obra_mensual` $\bowtie$ `municipio` $\bowtie$ `entidad` $\bowtie$ `programa` $\bowtie$ `ramo`).
+1. **Eliminación de reuniones (`JOIN`) costosas en consultas analíticas (OLAP):** Evita encadenar múltiples tablas estilo copo de nieve (`fact_obra_mensual` ⋈ `municipio` ⋈ `entidad` ⋈ `programa` ⋈ `ramo`).
 2. **Menor latencia de lectura y agregación:** Las consultas con `GROUP BY` por entidad, ramo o trimestre requieren una sola reunión directa con la tabla de hechos.
 3. **Simplicidad para herramientas de BI y mapas:** Los tableros geoespaciales leen atributos descriptivos directos sin navegar jerarquías normalizadas.
 
