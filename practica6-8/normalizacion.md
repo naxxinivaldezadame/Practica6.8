@@ -36,73 +36,73 @@ A continuación se describe la semántica de cada una de las 16 tablas del esque
 
 ### 1. Conjunto $F$ de dependencias funcionales (derivadas de reglas del negocio)
 
-* **$fd_1$ (`persona`):** $\{\text{id\_persona}\} \to \{\text{nombre\_pila}, \text{ap\_paterno}, \text{ap\_materno}, \text{telefono}\}$
+* **$fd_1$ (`persona`):** `{id_persona}` $\to$ `{nombre_pila, ap_paterno, ap_materno, telefono}`
   * *Regla de negocio:* Cada persona registrada recibe un identificador único interno que determina sus datos personales y teléfono principal.
-* **$fd_2$ (`paciente`):** $\{\text{id\_persona}\} \to \{\text{fecha\_nac}\}$
+* **$fd_2$ (`paciente`):** `{id_persona}` $\to$ `{fecha_nac}`
   * *Regla de negocio:* Un paciente tiene una única fecha de nacimiento asociada a su registro de persona.
-* **$fd_3$ (`alergia_paciente`):** $\{\text{id\_persona}, \text{alergia}\} \to \emptyset$ (dependencia trivial sobre llave completa)
+* **$fd_3$ (`alergia_paciente`):** `{id_persona, alergia}` $\to \emptyset$ (dependencia trivial sobre llave completa)
   * *Regla de negocio:* Un paciente puede padecer múltiples alergias y una misma alergia afecta a múltiples pacientes.
-* **$fd_4$ (`doctor`):** $\{\text{id\_persona}\} \to \{\text{cedula\_prof}, \text{especialidad}\}$
+* **$fd_4$ (`doctor`):** `{id_persona}` $\to$ `{cedula_prof, especialidad}`
   * *Regla de negocio:* Cada médico registrado en el sistema posee una cédula profesional y una especialidad principal.
-* **$fd_5$ (`doctor`):** $\{\text{cedula\_prof}\} \to \{\text{id\_persona}, \text{especialidad}\}$
+* **$fd_5$ (`doctor`):** `{cedula_prof}` $\to$ `{id_persona, especialidad}`
   * *Regla de negocio:* La cédula profesional es expedida de forma única e irrepetible a un solo médico (`UNIQUE`).
-* **$fd_6$ (`sucursal`):** $\{\text{id\_sucursal}\} \to \{\text{nombre}, \text{calle}, \text{numero}, \text{colonia}\}$
+* **$fd_6$ (`sucursal`):** `{id_sucursal}` $\to$ `{nombre, calle, numero, colonia}`
   * *Regla de negocio:* Cada sucursal posee un código único que determina su denominación y ubicación física.
-* **$fd_7$ (`empleado`):** $\{\text{id\_persona}\} \to \{\text{id\_sucursal}, \text{contrasena}, \text{puesto}, \text{fecha\_contratacion}\}$
+* **$fd_7$ (`empleado`):** `{id_persona}` $\to$ `{id_sucursal, contrasena, puesto, fecha_contratacion}`
   * *Regla de negocio:* Cada empleado está adscrito a una única sucursal activa, tiene una credencial de acceso, un puesto y una fecha de ingreso.
-* **$fd_8$ (`venta`):** $\{\text{id\_venta}\} \to \{\text{fecha}, \text{id\_empleado}\}$
+* **$fd_8$ (`venta`):** `{id_venta}` $\to$ `{fecha, id_empleado}`
   * *Regla de negocio:* Cada ticket de venta tiene un folio único, ocurre en una marca de tiempo exacta y es cobrado por un único empleado.
-* **$fd_9$ (`receta`):** $\{\text{folio}\} \to \{\text{id\_venta}, \text{id\_doctor}, \text{id\_paciente}, \text{fecha\_emision}\}$
+* **$fd_9$ (`receta`):** `{folio}` $\to$ `{id_venta, id_doctor, id_paciente, fecha_emision}`
   * *Regla de negocio:* Cada receta médica se identifica por su folio y corresponde a un médico emisor, un paciente y una venta única.
-* **$fd_{10}$ (`receta`):** $\{\text{id\_venta}\} \to \{\text{folio}, \text{id\_doctor}, \text{id\_paciente}, \text{fecha\_emision}\}$
+* **$fd_{10}$ (`receta`):** `{id_venta}` $\to$ `{folio, id_doctor, id_paciente, fecha_emision}`
   * *Regla de negocio:* Por restricción `1:1` (`UNIQUE (id_venta)`), una venta controlada ampara como máximo una receta médica.
-* **$fd_{11}$ (`medicamento`):** $\{\text{id\_medicamento}\} \to \{\text{nombre}, \text{marca}, \text{caducidad}, \text{tipo\_venta}, \text{costo}\}$
+* **$fd_{11}$ (`medicamento`):** `{id_medicamento}` $\to$ `{nombre, marca, caducidad, tipo_venta, costo}`
   * *Regla de negocio:* Cada código de medicamento determina su nombre comercial, laboratorio/marca, caducidad del lote catalogado, tipo de venta y precio vigente.
-* **$fd_{12}$ (`sustancia_activa`):** $\{\text{id\_medicamento}, \text{sustancia}\} \to \emptyset$ (llave completa)
+* **$fd_{12}$ (`sustancia_activa`):** `{id_medicamento, sustancia}` $\to \emptyset$ (llave completa)
   * *Regla de negocio:* Un medicamento compuesto contiene varias sustancias activas y una sustancia está presente en varios fármacos.
-* **$fd_{13}$ (`detalle_venta`):** $\{\text{id\_venta}, \text{no\_linea}\} \to \{\text{id\_medicamento}, \text{cantidad}, \text{precio\_unitario}\}$
+* **$fd_{13}$ (`detalle_venta`):** `{id_venta, no_linea}` $\to$ `{id_medicamento, cantidad, precio_unitario}`
   * *Regla de negocio:* Dentro de cada venta, el número de línea identifica qué medicamento se vendió, cuántas piezas y a qué precio histórico unitario.
-* **$fd_{14}$ (`almacena`):** $\{\text{id\_sucursal}, \text{id\_medicamento}\} \to \{\text{cantidad}, \text{stock\_minimo}\}$
+* **$fd_{14}$ (`almacena`):** `{id_sucursal, id_medicamento}` $\to$ `{cantidad, stock_minimo}`
   * *Regla de negocio:* El par sucursal-medicamento determina de forma única las existencias disponibles y el mínimo requerido en dicha tienda.
-* **$fd_{15}$ (`proveedor`):** $\{\text{id\_proveedor}\} \to \{\text{nombre}\}$
+* **$fd_{15}$ (`proveedor`):** `{id_proveedor}` $\to$ `{nombre}`
   * *Regla de negocio:* Cada proveedor tiene un identificador único que determina su razón social.
-* **$fd_{16}$ (`telefono_proveedor`):** $\{\text{id\_proveedor}, \text{telefono}\} \to \emptyset$ (llave completa)
+* **$fd_{16}$ (`telefono_proveedor`):** `{id_proveedor, telefono}` $\to \emptyset$ (llave completa)
   * *Regla de negocio:* Un proveedor puede registrar múltiples líneas telefónicas de atención.
-* **$fd_{17}$ (`suministra`):** $\{\text{id\_proveedor}, \text{id\_medicamento}\} \to \{\text{precio\_compra}\}$
+* **$fd_{17}$ (`suministra`):** `{id_proveedor, id_medicamento}` $\to$ `{precio_compra}`
   * *Regla de negocio:* Cada proveedor cotiza un precio de compra específico por medicamento suministrado.
-* **$fd_{18}$ (`orden_reposicion`):** $\{\text{id\_orden}\} \to \{\text{id\_sucursal}, \text{id\_medicamento}, \text{id\_proveedor}, \text{fecha}, \text{cantidad\_solicitada}, \text{estado}\}$
+* **$fd_{18}$ (`orden_reposicion`):** `{id_orden}` $\to$ `{id_sucursal, id_medicamento, id_proveedor, fecha, cantidad_solicitada, estado}`
   * *Regla de negocio:* Cada orden de compra tiene un folio único que determina qué medicamento se pide, para qué sucursal, a qué proveedor, en qué fecha, cantidad y estado actual.
 
 ---
 
 ### 2. Cálculo de cierres de atributos ($X^+$) y claves candidatas
 
-* **`persona`**: $\{\text{id\_persona}\}^+ = U_{\text{persona}}$ (por $fd_1$). **Clave candidata:** $\{\text{id\_persona}\}$.
-* **`paciente`**: $\{\text{id\_persona}\}^+ = U_{\text{paciente}}$ (por $fd_2$). **Clave candidata:** $\{\text{id\_persona}\}$.
-* **`alergia_paciente`**: $\{\text{id\_persona}, \text{alergia}\}^+ = U_{\text{alergia\_paciente}}$. **Clave candidata:** $\{\text{id\_persona}, \text{alergia}\}$.
-* **`doctor`**: $\{\text{id\_persona}\}^+ = U_{\text{doctor}}$ (por $fd_4$) y $\{\text{cedula\_prof}\}^+ = U_{\text{doctor}}$ (por $fd_5$). **Claves candidatas:** $CK_1 = \{\text{id\_persona}\}$, $CK_2 = \{\text{cedula\_prof}\}$.
-* **`sucursal`**: $\{\text{id\_sucursal}\}^+ = U_{\text{sucursal}}$ (por $fd_6$). **Clave candidata:** $\{\text{id\_sucursal}\}$.
-* **`empleado`**: $\{\text{id\_persona}\}^+ = U_{\text{empleado}}$ (por $fd_7$). **Clave candidata:** $\{\text{id\_persona}\}$.
-* **`venta`**: $\{\text{id\_venta}\}^+ = U_{\text{venta}}$ (por $fd_8$). **Clave candidata:** $\{\text{id\_venta}\}$.
-* **`receta`**: $\{\text{folio}\}^+ = U_{\text{receta}}$ (por $fd_9$) y $\{\text{id\_venta}\}^+ = U_{\text{receta}}$ (por $fd_{10}$). **Claves candidatas:** $CK_1 = \{\text{folio}\}$, $CK_2 = \{\text{id\_venta}\}$.
-* **`medicamento`**: $\{\text{id\_medicamento}\}^+ = U_{\text{medicamento}}$ (por $fd_{11}$). **Clave candidata:** $\{\text{id\_medicamento}\}$.
-* **`sustancia_activa`**: $\{\text{id\_medicamento}, \text{sustancia}\}^+ = U_{\text{sustancia\_activa}}$. **Clave candidata:** $\{\text{id\_medicamento}, \text{sustancia}\}$.
-* **`detalle_venta`**: $\{\text{id\_venta}, \text{no\_linea}\}^+ = U_{\text{detalle\_venta}}$ (por $fd_{13}$); $\{\text{id\_venta}\}^+ = \{\text{id\_venta}\}$ y $\{\text{no\_linea}\}^+ = \{\text{no\_linea}\}$. **Clave candidata:** $\{\text{id\_venta}, \text{no\_linea}\}$.
-* **`almacena`**: $\{\text{id\_sucursal}, \text{id\_medicamento}\}^+ = U_{\text{almacena}}$ (por $fd_{14}$). **Clave candidata:** $\{\text{id\_sucursal}, \text{id\_medicamento}\}$.
-* **`proveedor`**: $\{\text{id\_proveedor}\}^+ = U_{\text{proveedor}}$ (por $fd_{15}$). **Clave candidata:** $\{\text{id\_proveedor}\}$.
-* **`telefono_proveedor`**: $\{\text{id\_proveedor}, \text{telefono}\}^+ = U_{\text{telefono\_proveedor}}$. **Clave candidata:** $\{\text{id\_proveedor}, \text{telefono}\}$.
-* **`suministra`**: $\{\text{id\_proveedor}, \text{id\_medicamento}\}^+ = U_{\text{suministra}}$ (por $fd_{17}$). **Clave candidata:** $\{\text{id\_proveedor}, \text{id\_medicamento}\}$.
-* **`orden_reposicion`**: $\{\text{id\_orden}\}^+ = U_{\text{orden\_reposicion}}$ (por $fd_{18}$). **Clave candidata:** $\{\text{id\_orden}\}$.
+* **`persona`**: `{id_persona}`$^+ =$ `{id_persona, nombre_pila, ap_paterno, ap_materno, telefono}` (por $fd_1$). **Clave candidata:** `{id_persona}`.
+* **`paciente`**: `{id_persona}`$^+ =$ `{id_persona, fecha_nac}` (por $fd_2$). **Clave candidata:** `{id_persona}`.
+* **`alergia_paciente`**: `{id_persona, alergia}`$^+ =$ `{id_persona, alergia}`. **Clave candidata:** `{id_persona, alergia}`.
+* **`doctor`**: `{id_persona}`$^+ =$ `{id_persona, cedula_prof, especialidad}` (por $fd_4$) y `{cedula_prof}`$^+ =$ `{cedula_prof, id_persona, especialidad}` (por $fd_5$). **Claves candidatas:** $CK_1 =$ `{id_persona}`, $CK_2 =$ `{cedula_prof}`.
+* **`sucursal`**: `{id_sucursal}`$^+ =$ `{id_sucursal, nombre, calle, numero, colonia}` (por $fd_6$). **Clave candidata:** `{id_sucursal}`.
+* **`empleado`**: `{id_persona}`$^+ =$ `{id_persona, id_sucursal, contrasena, puesto, fecha_contratacion}` (por $fd_7$). **Clave candidata:** `{id_persona}`.
+* **`venta`**: `{id_venta}`$^+ =$ `{id_venta, fecha, id_empleado}` (por $fd_8$). **Clave candidata:** `{id_venta}`.
+* **`receta`**: `{folio}`$^+ =$ `{folio, id_venta, id_doctor, id_paciente, fecha_emision}` (por $fd_9$) y `{id_venta}`$^+ =$ `{id_venta, folio, id_doctor, id_paciente, fecha_emision}` (por $fd_{10}$). **Claves candidatas:** $CK_1 =$ `{folio}`, $CK_2 =$ `{id_venta}`.
+* **`medicamento`**: `{id_medicamento}`$^+ =$ `{id_medicamento, nombre, marca, caducidad, tipo_venta, costo}` (por $fd_{11}$). **Clave candidata:** `{id_medicamento}`.
+* **`sustancia_activa`**: `{id_medicamento, sustancia}`$^+ =$ `{id_medicamento, sustancia}`. **Clave candidata:** `{id_medicamento, sustancia}`.
+* **`detalle_venta`**: `{id_venta, no_linea}`$^+ =$ `{id_venta, no_linea, id_medicamento, cantidad, precio_unitario}` (por $fd_{13}$); `{id_venta}`$^+ =$ `{id_venta}` y `{no_linea}`$^+ =$ `{no_linea}`. **Clave candidata:** `{id_venta, no_linea}`.
+* **`almacena`**: `{id_sucursal, id_medicamento}`$^+ =$ `{id_sucursal, id_medicamento, cantidad, stock_minimo}` (por $fd_{14}$). **Clave candidata:** `{id_sucursal, id_medicamento}`.
+* **`proveedor`**: `{id_proveedor}`$^+ =$ `{id_proveedor, nombre}` (por $fd_{15}$). **Clave candidata:** `{id_proveedor}`.
+* **`telefono_proveedor`**: `{id_proveedor, telefono}`$^+ =$ `{id_proveedor, telefono}`. **Clave candidata:** `{id_proveedor, telefono}`.
+* **`suministra`**: `{id_proveedor, id_medicamento}`$^+ =$ `{id_proveedor, id_medicamento, precio_compra}` (por $fd_{17}$). **Clave candidata:** `{id_proveedor, id_medicamento}`.
+* **`orden_reposicion`**: `{id_orden}`$^+ =$ `{id_orden, id_sucursal, id_medicamento, id_proveedor, fecha, cantidad_solicitada, estado}` (por $fd_{18}$). **Clave candidata:** `{id_orden}`.
 
 ---
 
 ### 3. Reducción de $F$ a un conjunto mínimo ($F_{\min}$)
 
-1. **Paso 1 (Lados derechos simples):** Se descomponen todas las dependencias con múltiples atributos a la derecha mediante la regla de descomposición de Armstrong (ej. $\text{id\_persona} \to \text{nombre\_pila}$, $\text{id\_persona} \to \text{ap\_paterno}$, etc.).
-2. **Paso 2 (Sin atributos sobrantes a la izquierda):** En las tres dependencias con determinante compuesto (`detalle_venta`, `almacena`, `suministra`), ningún subconjunto propio de tamaño 1 determina los atributos dependientes (ej. $\{\text{id\_venta}\}^+ = \{\text{id\_venta}\}$ y $\{\text{no\_linea}\}^+ = \{\text{no\_linea}\}$).
+1. **Paso 1 (Lados derechos simples):** Se descomponen todas las dependencias con múltiples atributos a la derecha mediante la regla de descomposición de Armstrong (ej. `id_persona` $\to$ `nombre_pila`, `id_persona` $\to$ `ap_paterno`, etc.).
+2. **Paso 2 (Sin atributos sobrantes a la izquierda):** En las tres dependencias con determinante compuesto (`detalle_venta`, `almacena`, `suministra`), ningún subconjunto propio de tamaño 1 determina los atributos dependientes (ej. `{id_venta}`$^+ =$ `{id_venta}` y `{no_linea}`$^+ =$ `{no_linea}`).
 3. **Paso 3 (Eliminación de dependencias redundantes por cierre):**
-   * $\text{cedula\_prof} \to \text{especialidad}$ se elimina porque $\{\text{cedula\_prof}\}^+_{F'} = \{\text{cedula\_prof}, \text{id\_persona}, \text{especialidad}\}$ vía $\text{cedula\_prof} \to \text{id\_persona}$ y $\text{id\_persona} \to \text{especialidad}$.
-   * $\text{id\_venta} \to \text{id\_doctor}$, $\text{id\_venta} \to \text{id\_paciente}$ y $\text{id\_venta} \to \text{fecha\_emision}$ en `receta` se eliminan porque se deducen transitivamente mediante $\text{id\_venta} \to \text{folio}$ y $\text{folio} \to \{\text{id\_doctor}, \text{id\_paciente}, \text{fecha\_emision}\}$.
+   * `cedula_prof` $\to$ `especialidad` se elimina porque `{cedula_prof}`$^+_{F'} =$ `{cedula_prof, id_persona, especialidad}` vía `cedula_prof` $\to$ `id_persona` e `id_persona` $\to$ `especialidad`.
+   * `id_venta` $\to$ `id_doctor`, `id_venta` $\to$ `id_paciente` e `id_venta` $\to$ `fecha_emision` en `receta` se eliminan porque se deducen transitivamente mediante `id_venta` $\to$ `folio` y `folio` $\to$ `{id_doctor, id_paciente, fecha_emision}`.
 
 ### 4. Intercambio y demostración de equivalencia con otro equipo
 
@@ -121,22 +121,22 @@ Todas las tablas del esquema base cumplen **1FN, 2FN, 3FN y BCNF**, ya que todos
 
 Construimos la relación desnormalizada $R$ con datos reales de ventas por sucursal:
 
-$$R(\underline{\text{id\_venta}}, \underline{\text{no\_linea}}, \text{fecha\_venta}, \text{id\_empleado}, \text{nombre\_empleado}, \text{puesto\_empleado}, \text{id\_sucursal}, \text{nombre\_sucursal}, \text{colonia\_sucursal}, \text{id\_medicamento}, \text{nombre\_medicamento}, \text{marca\_medicamento}, \text{cantidad}, \text{precio\_unitario})$$
+> **$R($**`id_venta`, `no_linea`, `fecha_venta`, `id_empleado`, `nombre_empleado`, `puesto_empleado`, `id_sucursal`, `nombre_sucursal`, `colonia_sucursal`, `id_medicamento`, `nombre_medicamento`, `marca_medicamento`, `cantidad`, `precio_unitario`**$)$** — *Clave primaria:* `{id_venta, no_linea}`
 
-* $d_1: \{\text{id\_venta}, \text{no\_linea}\} \to \{\text{id\_medicamento}, \text{cantidad}, \text{precio\_unitario}\}$ (completa)
-* $d_2: \{\text{id\_venta}\} \to \{\text{fecha\_venta}, \text{id\_empleado}\}$ (**dependencia parcial — viola 2FN**)
-* $d_3: \{\text{id\_medicamento}\} \to \{\text{nombre\_medicamento}, \text{marca\_medicamento}\}$ (**transitiva — viola 3FN**)
-* $d_4: \{\text{id\_empleado}\} \to \{\text{nombre\_empleado}, \text{puesto\_empleado}, \text{id\_sucursal}\}$ (**transitiva — viola 3FN**)
-* $d_5: \{\text{id\_sucursal}\} \to \{\text{nombre\_sucursal}, \text{colonia\_sucursal}\}$ (**transitiva — viola 3FN**)
+* $d_1$: `{id_venta, no_linea}` $\to$ `{id_medicamento, cantidad, precio_unitario}` (completa)
+* $d_2$: `{id_venta}` $\to$ `{fecha_venta, id_empleado}` (**dependencia parcial — viola 2FN**)
+* $d_3$: `{id_medicamento}` $\to$ `{nombre_medicamento, marca_medicamento}` (**transitiva — viola 3FN**)
+* $d_4$: `{id_empleado}` $\to$ `{nombre_empleado, puesto_empleado, id_sucursal}` (**transitiva — viola 3FN**)
+* $d_5$: `{id_sucursal}` $\to$ `{nombre_sucursal, colonia_sucursal}` (**transitiva — viola 3FN**)
 
 **Descomposición a 2FN y 3FN/BCNF:**
-1. **`norm_sucursal`**$(\underline{\text{id\_sucursal}}, \text{nombre\_sucursal}, \text{colonia\_sucursal})$
-2. **`norm_empleado`**$(\underline{\text{id\_empleado}}, \text{nombre\_empleado}, \text{puesto\_empleado}, \text{id\_sucursal})$
-3. **`norm_venta`**$(\underline{\text{id\_venta}}, \text{fecha\_venta}, \text{id\_empleado})$
-4. **`norm_medicamento`**$(\underline{\text{id\_medicamento}}, \text{nombre\_medicamento}, \text{marca\_medicamento})$
-5. **`norm_detalle_venta`**$(\underline{\text{id\_venta}, \text{no\_linea}}, \text{id\_medicamento}, \text{cantidad}, \text{precio\_unitario})$
+1. **`norm_sucursal`**`(`**`id_sucursal`**`, nombre_sucursal, colonia_sucursal)`
+2. **`norm_empleado`**`(`**`id_empleado`**`, nombre_empleado, puesto_empleado, id_sucursal)`
+3. **`norm_venta`**`(`**`id_venta`**`, fecha_venta, id_empleado)`
+4. **`norm_medicamento`**`(`**`id_medicamento`**`, nombre_medicamento, marca_medicamento)`
+5. **`norm_detalle_venta`**`(`**`id_venta, no_linea`**`, id_medicamento, cantidad, precio_unitario)`
 
 ### 3. Prueba de reunión sin pérdida y preservación de dependencias
 
-* **Reunión sin pérdida:** En cada paso binario, la intersección de atributos es superclave de una de las dos relaciones resultantes ($\{\text{id\_venta}\} \to R_1$, $\{\text{id\_medicamento}\} \to \text{norm\_medicamento}$, $\{\text{id\_sucursal}\} \to \text{norm\_sucursal}$, $\{\text{id\_empleado}\} \to \text{norm\_empleado}$).
-* **Preservación de dependencias:** $\bigcup_{i=1}^5 \pi_{T_i}(F) = \{d_1, d_2, d_3, d_4, d_5\} = F$, por lo que ninguna dependencia se pierde.
+* **Reunión sin pérdida:** En cada paso binario, la intersección de atributos es superclave de una de las dos relaciones resultantes (`{id_venta}` $\to R_1$, `{id_medicamento}` $\to$ `norm_medicamento`, `{id_sucursal}` $\to$ `norm_sucursal`, `{id_empleado}` $\to$ `norm_empleado`).
+* **Preservación de dependencias:** $\bigcup_{i=1}^5 \pi(T_i, F) = \{d_1, d_2, d_3, d_4, d_5\} = F$, por lo que ninguna dependencia se pierde.
