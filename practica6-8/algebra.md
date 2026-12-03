@@ -8,7 +8,7 @@ Consultas diseñadas sobre el esquema normalizado de **Farmacia VitalMed** (`rel
 
 ## Consulta 1 — Selección (`σ`) y Proyección (`π`)
 * **Pregunta:** ¿Cuáles son el identificador, nombre, marca y costo de los medicamentos que requieren receta médica?
-* **Álgebra relacional:** $\pi_{\text{id\_medicamento, nombre, marca, costo}}\left(\sigma_{\text{tipo\_venta} = \text{'Receta'}}(\text{medicamento})\right)$
+* **Álgebra relacional:** `π id_medicamento, nombre, marca, costo (σ tipo_venta = 'Receta' (medicamento))`
 * **RelaX:**
   ```text
   pi id_medicamento, nombre, marca, costo (sigma tipo_venta = 'Receta' (medicamento))
@@ -26,7 +26,7 @@ Consultas diseñadas sobre el esquema normalizado de **Farmacia VitalMed** (`rel
 
 ## Consulta 2 — Selección compuesta (`σ`) y Proyección (`π`)
 * **Pregunta:** ¿Qué sucursales están ubicadas en `'Centro'` o `'San Angel'` y cuál es su nombre y colonia?
-* **Álgebra relacional:** $\pi_{\text{nombre, colonia}}\left(\sigma_{\text{colonia} = \text{'Centro'} \lor \text{colonia} = \text{'San Angel'}}(\text{sucursal})\right)$
+* **Álgebra relacional:** `π nombre, colonia (σ colonia = 'Centro' ∨ colonia = 'San Angel' (sucursal))`
 * **RelaX:**
   ```text
   pi nombre, colonia (sigma colonia = 'Centro' or colonia = 'San Angel' (sucursal))
@@ -44,7 +44,7 @@ Consultas diseñadas sobre el esquema normalizado de **Farmacia VitalMed** (`rel
 
 ## Consulta 3 — Selección numérica (`σ`) y Proyección (`π`)
 * **Pregunta:** ¿Qué registros de `almacena` tienen cantidad menor a `15` unidades y qué `id_sucursal`, `id_medicamento` y `cantidad` tienen?
-* **Álgebra relacional:** $\pi_{\text{id\_sucursal, id\_medicamento, cantidad}}\left(\sigma_{\text{cantidad} < 15}(\text{almacena})\right)$
+* **Álgebra relacional:** `π id_sucursal, id_medicamento, cantidad (σ cantidad < 15 (almacena))`
 * **RelaX:**
   ```text
   pi id_sucursal, id_medicamento, cantidad (sigma cantidad < 15 (almacena))
@@ -62,7 +62,7 @@ Consultas diseñadas sobre el esquema normalizado de **Farmacia VitalMed** (`rel
 
 ## Consulta 4 — Unión (`∪`)
 * **Pregunta:** ¿Cuáles son los `id_persona` de todas las personas que figuran como `paciente` o como `doctor`?
-* **Álgebra relacional:** $\pi_{\text{id\_persona}}(\text{paciente}) \cup \pi_{\text{id\_persona}}(\text{doctor})$
+* **Álgebra relacional:** `π id_persona (paciente) ∪ π id_persona (doctor)`
 * **RelaX:**
   ```text
   pi id_persona (paciente) union pi id_persona (doctor)
@@ -80,7 +80,7 @@ Consultas diseñadas sobre el esquema normalizado de **Farmacia VitalMed** (`rel
 
 ## Consulta 5 — Diferencia (`−`)
 * **Pregunta:** ¿Qué `id_persona` corresponden a pacientes que no son empleados?
-* **Álgebra relacional:** $\pi_{\text{id\_persona}}(\text{paciente}) - \pi_{\text{id\_persona}}(\text{empleado})$
+* **Álgebra relacional:** `π id_persona (paciente) − π id_persona (empleado)`
 * **RelaX:**
   ```text
   pi id_persona (paciente) - pi id_persona (empleado)
@@ -98,7 +98,7 @@ Consultas diseñadas sobre el esquema normalizado de **Farmacia VitalMed** (`rel
 
 ## Consulta 6 — Intersección (`∩`)
 * **Pregunta:** ¿Qué `id_persona` pertenecen tanto a `paciente` como a `empleado`?
-* **Álgebra relacional:** $\pi_{\text{id\_persona}}(\text{paciente}) \cap \pi_{\text{id\_persona}}(\text{empleado})$
+* **Álgebra relacional:** `π id_persona (paciente) ∩ π id_persona (empleado)`
 * **RelaX:**
   ```text
   pi id_persona (paciente) intersect pi id_persona (empleado)
@@ -116,7 +116,7 @@ Consultas diseñadas sobre el esquema normalizado de **Farmacia VitalMed** (`rel
 
 ## Consulta 7 — Producto Cartesiano (`×`)
 * **Pregunta:** ¿Cómo se ven las combinaciones entre `sucursal` y `proveedor` que cumplen `id_sucursal < id_proveedor`?
-* **Álgebra relacional:** $\pi_{\text{sucursal.nombre, proveedor.nombre}}\left(\sigma_{\text{sucursal.id\_sucursal} < \text{proveedor.id\_proveedor}}(\text{sucursal} \times \text{proveedor})\right)$
+* **Álgebra relacional:** `π sucursal.nombre, proveedor.nombre (σ sucursal.id_sucursal < proveedor.id_proveedor (sucursal × proveedor))`
 * **RelaX:**
   ```text
   pi sucursal.nombre, proveedor.nombre (sigma sucursal.id_sucursal < proveedor.id_proveedor (sucursal cross join proveedor))
@@ -128,14 +128,14 @@ Consultas diseñadas sobre el esquema normalizado de **Farmacia VitalMed** (`rel
   CROSS JOIN proveedor pr
   WHERE s.id_sucursal < pr.id_proveedor;
   ```
-* **Por qué casi nunca se usa solo:** Genera todas las parejas posibles ($m \times n$) sin una condición de igualdad de negocio, produciendo combinaciones irrelevantes si no se filtra después.
+* **Por qué casi nunca se usa solo:** Genera todas las parejas posibles (`m × n`) sin una condición de igualdad de negocio, produciendo combinaciones irrelevantes si no se filtra después.
 * **Resultado RelaX / SQL:** *(pegar captura o tabla de salida aquí)*
 
 ---
 
 ## Consulta 8 — Reunión Natural (`⋈`)
 * **Pregunta:** ¿Qué ventas (`id_venta`, `fecha`) incluyen líneas de `detalle_venta` y qué `id_medicamento` y `cantidad` se vendieron?
-* **Álgebra relacional:** $\pi_{\text{id\_venta, fecha, id\_medicamento, cantidad}}(\text{venta} \bowtie \text{detalle\_venta})$
+* **Álgebra relacional:** `π id_venta, fecha, id_medicamento, cantidad (venta ⋈ detalle_venta)`
 * **RelaX:**
   ```text
   pi id_venta, fecha, id_medicamento, cantidad (venta join detalle_venta)
@@ -153,7 +153,7 @@ Consultas diseñadas sobre el esquema normalizado de **Farmacia VitalMed** (`rel
 
 ## Consulta 9 — Reunión Theta (`⋈θ`)
 * **Pregunta:** ¿Qué medicamentos en `almacena` tienen existencia actual (`cantidad`) menor que su `stock_minimo`?
-* **Álgebra relacional:** $\pi_{\text{almacena.id\_sucursal, medicamento.nombre, almacena.cantidad, almacena.stock\_minimo}}\left(\text{almacena} \bowtie_{\text{almacena.id\_medicamento} = \text{medicamento.id\_medicamento} \land \text{almacena.cantidad} < \text{almacena.stock\_minimo}} \text{medicamento}\right)$
+* **Álgebra relacional:** `π almacena.id_sucursal, medicamento.nombre, almacena.cantidad, almacena.stock_minimo (almacena ⋈ almacena.id_medicamento = medicamento.id_medicamento ∧ almacena.cantidad < almacena.stock_minimo medicamento)`
 * **RelaX:**
   ```text
   pi almacena.id_sucursal, medicamento.nombre, almacena.cantidad, almacena.stock_minimo (
@@ -175,7 +175,7 @@ Consultas diseñadas sobre el esquema normalizado de **Farmacia VitalMed** (`rel
 
 ## Consulta 10 — Reunión Externa Izquierda (`⟕`)
 * **Pregunta:** ¿Qué ventas (`id_venta`, `fecha`) existen y qué `folio` de `receta` tienen asociado (mostrando `null` si no tienen receta)?
-* **Álgebra relacional:** $\pi_{\text{venta.id\_venta, venta.fecha, receta.folio}}\left(\text{venta} \mathbin{\text{⟕}}_{\text{venta.id\_venta} = \text{receta.id\_venta}} \text{receta}\right)$
+* **Álgebra relacional:** `π venta.id_venta, venta.fecha, receta.folio (venta ⟕ venta.id_venta = receta.id_venta receta)`
 * **RelaX:**
   ```text
   pi venta.id_venta, venta.fecha, receta.folio (venta left join venta.id_venta = receta.id_venta receta)
@@ -194,7 +194,7 @@ Consultas diseñadas sobre el esquema normalizado de **Farmacia VitalMed** (`rel
 
 ## Consulta 11 — Agregación y Agrupamiento (`γ`) sobre ventas
 * **Pregunta:** ¿Cuántas líneas de venta y cuántas piezas totales se registran por cada `id_venta`?
-* **Álgebra relacional:** $\gamma_{\text{id\_venta};\, \text{COUNT(no\_linea)} \rightarrow \text{total\_lineas},\, \text{SUM(cantidad)} \rightarrow \text{total\_piezas}}(\text{detalle\_venta})$
+* **Álgebra relacional:** `γ id_venta; COUNT(no_linea) → total_lineas, SUM(cantidad) → total_piezas (detalle_venta)`
 * **RelaX:**
   ```text
   gamma id_venta; count(no_linea)->total_lineas, sum(cantidad)->total_piezas (detalle_venta)
@@ -215,7 +215,7 @@ Consultas diseñadas sobre el esquema normalizado de **Farmacia VitalMed** (`rel
 
 ## Consulta 12 — Agregación y Agrupamiento (`γ`) sobre inventario
 * **Pregunta:** ¿Cuántas unidades totales en existencia (`SUM(cantidad)`) tiene cada `id_sucursal`?
-* **Álgebra relacional:** $\gamma_{\text{id\_sucursal};\, \text{SUM(cantidad)} \rightarrow \text{stock\_total}}(\text{almacena})$
+* **Álgebra relacional:** `γ id_sucursal; SUM(cantidad) → stock_total (almacena)`
 * **RelaX:**
   ```text
   gamma id_sucursal; sum(cantidad)->stock_total (almacena)
@@ -236,10 +236,10 @@ Consultas diseñadas sobre el esquema normalizado de **Farmacia VitalMed** (`rel
 ## Consulta 13 — División (`÷`)
 * **Pregunta:** ¿Qué proveedores (`id_proveedor`, `nombre`) suministran **todos** los medicamentos con `tipo_venta = 'Receta'`?
 * **Álgebra relacional (por pasos):**
-  1. $\text{Recetas} = \pi_{\text{id\_medicamento}}(\sigma_{\text{tipo\_venta} = \text{'Receta'}}(\text{medicamento}))$
-  2. $\text{ProvMed} = \pi_{\text{id\_proveedor, id\_medicamento}}(\text{suministra})$
-  3. $\text{ProvTodos} = \text{ProvMed} \div \text{Recetas}$
-  4. $\pi_{\text{proveedor.id\_proveedor, proveedor.nombre}}(\text{proveedor} \bowtie \text{ProvTodos})$
+  1. `Recetas = π id_medicamento (σ tipo_venta = 'Receta' (medicamento))`
+  2. `ProvMed = π id_proveedor, id_medicamento (suministra)`
+  3. `ProvTodos = ProvMed ÷ Recetas`
+  4. `π proveedor.id_proveedor, proveedor.nombre (proveedor ⋈ ProvTodos)`
 * **RelaX (expresión equivalente con operadores básicos):**
   ```text
   pi proveedor.id_proveedor, proveedor.nombre (
