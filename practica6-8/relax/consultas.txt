@@ -1,0 +1,55 @@
+-- ============================================================================
+-- CONSULTAS DE ALGEBRA RELACIONAL (RelaX) - FARMACIA VITALMED
+-- Grupo base: relax/grupo.txt
+-- ============================================================================
+
+-- Consulta 1: Seleccion (sigma) y Proyeccion (pi) - Medicamentos con receta
+pi id_medicamento, nombre, marca, costo (sigma tipo_venta = 'Receta' (medicamento))
+
+-- Consulta 2: Seleccion compuesta (sigma) y Proyeccion (pi) - Sucursales Centro o San Angel
+pi nombre, colonia (sigma colonia = 'Centro' or colonia = 'San Angel' (sucursal))
+
+-- Consulta 3: Seleccion numerica (sigma) y Proyeccion (pi) - Inventario menor a 15
+pi id_sucursal, id_medicamento, cantidad (sigma cantidad < 15 (almacena))
+
+-- Consulta 4: Union (union) - Personas que son paciente o doctor
+pi id_persona (paciente) union pi id_persona (doctor)
+
+-- Consulta 5: Diferencia (-) - Pacientes que no son empleados
+pi id_persona (paciente) - pi id_persona (empleado)
+
+-- Consulta 6: Interseccion (intersect) - Personas que son paciente y empleado a la vez
+pi id_persona (paciente) intersect pi id_persona (empleado)
+
+-- Consulta 7: Producto Cartesiano (cross join) - Combinaciones sucursal y proveedor con id_sucursal < id_proveedor
+pi sucursal.nombre, proveedor.nombre (sigma sucursal.id_sucursal < proveedor.id_proveedor (sucursal cross join proveedor))
+
+-- Consulta 8: Reunion Natural (join) - Ventas con su detalle de medicamentos vendidos
+pi id_venta, fecha, id_medicamento, cantidad (venta join detalle_venta)
+
+-- Consulta 9: Reunion Theta (join con condicion) - Medicamentos con stock actual menor al stock minimo
+pi almacena.id_sucursal, medicamento.nombre, almacena.cantidad, almacena.stock_minimo (
+  almacena join almacena.id_medicamento = medicamento.id_medicamento and almacena.cantidad < almacena.stock_minimo medicamento
+)
+
+-- Consulta 10: Reunion Externa Izquierda (left join) - Todas las ventas con su folio de receta (o null)
+pi venta.id_venta, venta.fecha, receta.folio (venta left join venta.id_venta = receta.id_venta receta)
+
+-- Consulta 11: Agregacion y Agrupamiento (gamma) - Lineas y piezas totales por venta
+gamma id_venta; count(no_linea)->total_lineas, sum(cantidad)->total_piezas (detalle_venta)
+
+-- Consulta 12: Agregacion y Agrupamiento (gamma) - Stock total por sucursal
+gamma id_sucursal; sum(cantidad)->stock_total (almacena)
+
+-- Consulta 13: Division (equivalente en RelaX) - Proveedores que surten TODOS los medicamentos de receta
+pi proveedor.id_proveedor, proveedor.nombre (
+  proveedor join (
+    pi id_proveedor (suministra)
+    -
+    pi id_proveedor (
+      (pi id_proveedor (suministra) cross join pi id_medicamento (sigma tipo_venta = 'Receta' (medicamento)))
+      -
+      pi id_proveedor, id_medicamento (suministra)
+    )
+  )
+)
