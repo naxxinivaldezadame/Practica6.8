@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Paciente - Farmacias VitalMed</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="pagina-formulario">
+    <div class="contenedor">
+      
+        <a href="index.php" class="enlace-volver">&larr; Volver a la página principal</a>
+    </div>
+</body>
+
+    <div class="contenedor">
+        <h1>Farmacias VitalMed</h1>
+        <p class="subtitulo">Crea tu cuenta de paciente para realizar pedidos</p>
+
+        <form action="procesar_registro.php" method="POST">
+            <div class="grupo-input">
+                <label for="nombre_pila">Nombre(s) *</label>
+                <input type="text" id="nombre_pila" name="nombre_pila" required placeholder="Ej. Mariana">
+            </div>
+
+            <div class="fila-doble">
+                <div class="grupo-input">
+                    <label for="ap_paterno">Apellido Paterno *</label>
+                    <input type="text" id="ap_paterno" name="ap_paterno" required placeholder="Ej. López">
+                </div>
+                <div class="grupo-input">
+                    <label for="ap_materno">Apellido Materno</label>
+                    <input type="text" id="ap_materno" name="ap_materno" placeholder="Ej. García">
+                </div>
+            </div>
+
+            <div class="fila-doble">
+                <div class="grupo-input">
+                    <label for="fecha_nac">Fecha de Nacimiento *</label>
+                    <input type="date" id="fecha_nac" name="fecha_nac" required>
+                </div>
+                <div class="grupo-input">
+                    <label for="telefono">Teléfono</label>
+                    <input type="tel" id="telefono" name="telefono" placeholder="5512345678">
+                </div>
+            </div>
+
+            <div class="grupo-input">
+                <label for="alergia">Alergias (Opcional)</label>
+                <input type="text" id="alergia" name="alergia" placeholder="Ej. Penicilina, Sulfas (dejar vacío si no aplica)">
+            </div>
+
+            <div class="grupo-input">
+                <label for="correo">Correo Electrónico *</label>
+                <input type="email" id="correo" name="correo" required placeholder="correo@ejemplo.com">
+            </div>
+
+            <div class="grupo-input">
+                <label for="contrasena">Contraseña *</label>
+                <input type="password" id="contrasena" name="contrasena" required minlength="6" placeholder="Mínimo 6 caracteres">
+            </div>
+
+            <button type="submit">Registrarme</button>
+        </form>
+    </div>
+
+</body>
+</html>

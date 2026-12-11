@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: postgres_vitalmed_p6_8
+    environment:
+      POSTGRES_USER: vitalmed
+      POSTGRES_PASSWORD: vitalmed
+      POSTGRES_DB: vitalmed_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata_vitalmed_p6_8:/var/lib/postgresql/data
+      - ./practica6-8/migraciones/001_esquema_base.sql:/docker-entrypoint-initdb.d/001_esquema_base.sql:ro
+      - ./practica6-8/migraciones/002_normalizacion.sql:/docker-entrypoint-initdb.d/002_normalizacion.sql:ro
+      - ./practica6-8/migraciones/004_datos_base.sql:/docker-entrypoint-initdb.d/004_datos_base.sql:ro
+      - ./practica6-8/migraciones/005_web_compatibilidad.sql:/docker-entrypoint-initdb.d/005_web_compatibilidad.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vitalmed -d vitalmed_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    container_name: web_vitalmed_p6_8
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: vitalmed_db
+      DB_USER: vitalmed
+      DB_PASS: vitalmed
+    ports:
+      - "8080:80"
+    volumes:
+      - ./web/farmacia_vitalmed:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata_vitalmed_p6_8:
